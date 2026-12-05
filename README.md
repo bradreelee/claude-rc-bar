@@ -50,7 +50,7 @@ brew install bradreelee/tap/claude-rc
 open "$(brew --prefix)/opt/claude-rc/Claude RC.app"
 ```
 
-Homebrew builds the app from source on your Mac, so there is no Gatekeeper warning. To find it in Spotlight and Launchpad, link it into your Applications folder:
+Homebrew builds the app from source on your Mac, so there is no Gatekeeper warning. It needs up-to-date Command Line Tools, and if Xcode is installed, an up-to-date Xcode too — Homebrew refuses to build with an older Xcode even when the Command Line Tools are current. To find it in Spotlight and Launchpad, link it into your Applications folder:
 
 ```bash
 ln -sf "$(brew --prefix)/opt/claude-rc/Claude RC.app" ~/Applications/
