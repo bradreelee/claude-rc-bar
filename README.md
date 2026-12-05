@@ -46,6 +46,23 @@ In short: **set it up once, close the lid, and your Mac stays reachable from you
 
 ## Install
 
+### Homebrew
+
+```bash
+brew install bradreelee/tap/claude-rc
+open "$(brew --prefix)/opt/claude-rc/Claude RC.app"
+```
+
+Homebrew builds the app from source on your Mac, so there is no Gatekeeper warning. To find it in Spotlight and Launchpad, link it into your Applications folder:
+
+```bash
+ln -sf "$(brew --prefix)/opt/claude-rc/Claude RC.app" ~/Applications/
+```
+
+Upgrade with `brew upgrade claude-rc`, then quit and reopen the app. Launch at login keeps working across upgrades.
+
+### From source
+
 ```bash
 git clone https://github.com/bradreelee/claude-rc-bar.git
 cd claude-rc-bar
@@ -53,7 +70,7 @@ cd claude-rc-bar
 open "/Applications/Claude RC.app"
 ```
 
-`build.sh` compiles `main.swift` with `swiftc`, ad-hoc signs the bundle and copies it to `/Applications/Claude RC.app`. Run it again after pulling changes.
+`build.sh` compiles `main.swift` with `swiftc`, ad-hoc signs the bundle and copies it to `/Applications/Claude RC.app`. Run it again after pulling changes. `./build.sh --no-install` only builds `./Claude RC.app`.
 
 ## Usage
 
@@ -138,6 +155,8 @@ rm -f ~/Library/LaunchAgents/local.claude-rc-bar.plist ~/Library/LaunchAgents/lo
 rm -rf "/Applications/Claude RC.app" ~/Library/Application\ Support/ClaudeRCBar ~/Library/Logs/ClaudeRCBar
 sudo rm -f /etc/sudoers.d/claude-rc-bar
 ```
+
+If you installed with Homebrew, run `brew uninstall claude-rc` instead of removing `/Applications/Claude RC.app`, and delete the `~/Applications/Claude RC.app` link if you made one.
 
 If you removed the app while sleep was still off, run `sudo pmset -a disablesleep 0`.
 

@@ -1,7 +1,11 @@
 #!/bin/zsh
 # Builds the app and installs it to /Applications/Claude RC.app.
+# --no-install only builds ./Claude RC.app (used by the Homebrew formula).
 set -euo pipefail
 cd "$(dirname "$0")"
+
+INSTALL=1
+[[ "${1:-}" == "--no-install" ]] && INSTALL=0
 
 APP="Claude RC.app"
 rm -rf "$APP"
@@ -28,6 +32,11 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 PLIST
 
 codesign --force --sign - "$APP"
+
+if (( ! INSTALL )); then
+  echo "built $PWD/$APP"
+  exit 0
+fi
 
 pkill -x ClaudeRC 2>/dev/null && sleep 2 || true
 rm -rf "/Applications/$APP"

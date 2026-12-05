@@ -346,6 +346,12 @@ func stripANSI(_ s: String) -> String {
 enum LoginItem {
     static var isEnabled: Bool { FileManager.default.fileExists(atPath: Paths.launchAgent) }
 
+    /// Homebrew installs into a versioned Cellar folder that disappears on upgrade.
+    /// Point the LaunchAgent at the stable `opt` symlink instead.
+    static var appPath: String {
+        Bundle.main.bundlePath.replacingOccurrences(of: #"/Cellar/([^/]+)/[^/]+/"#, with: "/opt/$1/", options: .regularExpression)
+    }
+
     static func set(_ enabled: Bool) {
         if !enabled {
             try? FileManager.default.removeItem(atPath: Paths.launchAgent)
@@ -353,7 +359,7 @@ enum LoginItem {
         }
         let plist: [String: Any] = [
             "Label": "local.claude-rc-bar",
-            "ProgramArguments": ["/usr/bin/open", "-a", Bundle.main.bundlePath],
+            "ProgramArguments": ["/usr/bin/open", "-a", appPath],
             "RunAtLoad": true,
         ]
         try? FileManager.default.createDirectory(atPath: (Paths.launchAgent as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
@@ -464,10 +470,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         statusItem.menu = menu
 
-        // First run: launch at login is on by default.
+        // First run: launch at login is on by default. Later runs rewrite it, in case the app moved.
         if !FileManager.default.fileExists(atPath: Paths.configFile) {
             LoginItem.set(true)
             saveConfig(config)
+        } else if LoginItem.isEnabled {
+            LoginItem.set(true)
         }
         for path in config.paths { makeRunner(path) }
         updateTitle()
