@@ -4,14 +4,11 @@ A tiny macOS menu bar app that keeps [Claude Code Remote Control](https://code.c
 
 > **Unofficial.** Claude RC is a community project. It is not made, endorsed or supported by Anthropic. It only runs the `claude` CLI you already have installed.
 
-```
- 📡 2/2 ☕          ← menu bar: 2 of 2 folders connected, Mac kept awake
- ├─ 🟢 my-app — Connected · 1 session
- ├─ 🟢 blog   — Connected
- ├─ Add a folder from your Claude history  ▸
- ├─ ☕ Stay awake with the lid closed   ✓
- └─ Launch at login                      ✓
-```
+<p align="center">
+  <img src="docs/menu.png" alt="Claude RC menu: two folders connected, stay awake with the lid closed turned on" width="412">
+</p>
+
+`2/2 ☕` in the menu bar means both registered folders are connected and the Mac is being kept awake.
 
 ## The problem it solves
 
