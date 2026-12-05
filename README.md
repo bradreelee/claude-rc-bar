@@ -50,13 +50,11 @@ brew install bradreelee/tap/claude-rc
 open "$(brew --prefix)/opt/claude-rc/Claude RC.app"
 ```
 
-Homebrew builds the app from source on your Mac, so there is no Gatekeeper warning. It needs up-to-date Command Line Tools, and if Xcode is installed, an up-to-date Xcode too — Homebrew refuses to build with an older Xcode even when the Command Line Tools are current. To find it in Spotlight and Launchpad, link it into your Applications folder:
+You only need the `open` command once. On first launch the app turns on launch at login and links itself into `~/Applications`, so from then on it starts with your Mac and shows up in Spotlight and Launchpad.
 
-```bash
-ln -sf "$(brew --prefix)/opt/claude-rc/Claude RC.app" ~/Applications/
-```
+Homebrew builds the app from source on your Mac, so there is no Gatekeeper warning. It needs up-to-date Command Line Tools, and if Xcode is installed, an up-to-date Xcode too — Homebrew refuses to build with an older Xcode even when the Command Line Tools are current.
 
-Upgrade with `brew upgrade claude-rc`, then quit and reopen the app. Launch at login keeps working across upgrades.
+Upgrade with `brew upgrade claude-rc`, then quit and reopen the app. Launch at login and the `~/Applications` link keep working across upgrades.
 
 ### From source
 
@@ -139,6 +137,7 @@ Every Claude Code conversation is stored as `~/.claude/projects/<project>/<sessi
 | `~/Library/Application Support/ClaudeRCBar/keepawake.on` | Present while the app has sleep turned off. Read by the fail-safe |
 | `~/Library/Logs/ClaudeRCBar/*.log` | Output of each `claude rc` server |
 | `~/Library/LaunchAgents/local.claude-rc-bar.plist` | Launch at login |
+| `~/Applications/Claude RC.app` | Link to the Homebrew copy, for Spotlight and Launchpad (Homebrew installs only) |
 | `~/Library/LaunchAgents/local.claude-rc-bar.failsafe.plist` | Stay-awake fail-safe |
 | `/etc/sudoers.d/claude-rc-bar` | Password-free `pmset -a disablesleep 0/1` (only if you turned stay-awake on) |
 
@@ -153,7 +152,7 @@ rm -rf "/Applications/Claude RC.app" ~/Library/Application\ Support/ClaudeRCBar 
 sudo rm -f /etc/sudoers.d/claude-rc-bar
 ```
 
-If you installed with Homebrew, run `brew uninstall claude-rc` instead of removing `/Applications/Claude RC.app`, and delete the `~/Applications/Claude RC.app` link if you made one.
+If you installed with Homebrew, run `brew uninstall claude-rc` instead of removing `/Applications/Claude RC.app`, and delete the `~/Applications/Claude RC.app` link the app created.
 
 If you removed the app while sleep was still off, run `sudo pmset -a disablesleep 0`.
 

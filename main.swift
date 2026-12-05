@@ -352,6 +352,24 @@ enum LoginItem {
         Bundle.main.bundlePath.replacingOccurrences(of: #"/Cellar/([^/]+)/[^/]+/"#, with: "/opt/$1/", options: .regularExpression)
     }
 
+    /// When installed with Homebrew, link the app into ~/Applications so Spotlight and Launchpad find it.
+    /// The Homebrew formula cannot write to the home folder, but the running app can.
+    /// Leaves anything already at that path alone unless it is a link of ours.
+    static func linkIntoApplications() {
+        guard Bundle.main.bundlePath.contains("/Cellar/") else { return }
+        let fm = FileManager.default
+        let dir = Paths.home + "/Applications"
+        let link = dir + "/" + (appPath as NSString).lastPathComponent
+        if let existing = try? fm.destinationOfSymbolicLink(atPath: link) {
+            if existing == appPath { return }
+            try? fm.removeItem(atPath: link)
+        } else if fm.fileExists(atPath: link) {
+            return
+        }
+        try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        try? fm.createSymbolicLink(atPath: link, withDestinationPath: appPath)
+    }
+
     static func set(_ enabled: Bool) {
         if !enabled {
             try? FileManager.default.removeItem(atPath: Paths.launchAgent)
@@ -477,6 +495,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else if LoginItem.isEnabled {
             LoginItem.set(true)
         }
+        LoginItem.linkIntoApplications()
         for path in config.paths { makeRunner(path) }
         updateTitle()
 
